@@ -1,5 +1,5 @@
 # CyberBot
-A discord.js bot that offer IT study materials 
+A discord.pybot that offer IT study materials 
 
 
 Things that will be added 
