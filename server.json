@@ -24,7 +24,7 @@
       "explanation": "Virtualized operating systems are known as guests. A, C, and D are incorrect. Hosts are the physical machines on which the guests run, and this is the same with hypervisor. Load balancers distribute incoming network trafficdestined for a network service (such as a web site) to improve network performance."
     },
 
-        {
+    {
       "question": "Which of the following items are related to HVAC?",
       "choices": {
         "A": "Perimeter fencing",
