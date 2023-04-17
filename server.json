@@ -39,13 +39,37 @@
     {
       "question": "How can ESD be reduced?",
       "choices": {
-        "A": "Storing hardware components",
-        "B": "ESD straps",
-        "C": "Dual power supplies",
-        "D": "Temperature control"
+        "A": "Storing hardware components in a freezer",
+        "B": "Ensuring that objects coming into contact with one another have diffrent charges",
+        "C": "Ensuring that objects coming into contact with one another have equal charges",
+        "D": "Storing hardware components in a plastic bags"
       },
-      "correct_choice": "D",
-      "explanation": "HVAC stands for heating, ventilation, and air conditioning, which encompasses ventilation and temerature control. A, B, and C are incorrect. Perieter fencing is a physical security measure, and dual power supplies provide hardware redundancy."
+      "correct_choice": "C",
+      "explanation": "Equalizing the charge between objects that will come into contact with each other reduces the flow of electrons, which can damage sensitive electronic components in plastic bags or freezers."
+    },
+
+    {
+      "question": "What is the diffrence DAS and a SAN?",
+      "choices": {
+        "A": "DAS enables the server ro use network storage as if it were local. SAN storage is local to the server.",
+        "B": "DAS is local storage, and SAN is network storage",
+        "C": "DAS is local storage specifically for virtual servers. SAN refers to cloud storage.",
+        "D": "DAS and SAN are separate terms that refer to exactly the same thing."
+      },
+      "correct_choice": "B",
+      "explanation": "Direct-attached storage (DAS) means storage local to the server. A storage area network (SAN) is network storage, not the other way around; they are not the same things. A, C, and D are incorrect. DAS can be used by physical or virtual servers. SANs are not specifically related to cloud computing. DAS and SAN are not one and the same. "
+    }, 
+
+    {
+      "question": "",
+      "choices": {
+        "A": "",
+        "B": "",
+        "C": "",
+        "D": ""
+      },
+      "correct_choice": "",
+      "explanation": ""
     }
 ]
 
