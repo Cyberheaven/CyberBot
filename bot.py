@@ -1,7 +1,6 @@
 import discord
 from discord.ext import commands
 from dotenv import dotenv_values
-import test as qs
 import functions.encryption as crypt
 import re
 import json
