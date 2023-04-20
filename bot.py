@@ -7,6 +7,8 @@ import json
 from random import randint
 from discord import app_commands
 from discord.components import *
+from test1 import comptiaquiz
+
 
 config = dotenv_values(".env")
 intents = discord.Intents.default()
@@ -65,11 +67,26 @@ async def test(ctx):
         await ctx.send(i,view=myview())
 
 
+@bot.hybrid_command(name="comptia", description="get a comptia exam quiz question to test your knowledge")
+async def comptia(ctx):
+    question, choices, answer = comptiaquiz()
+    await ctx.send(question)
+    for i in choices:
+        class view(discord.ui.View):
+            @discord.ui.button(label=i)
+            async def callback(self,interaction,button):
+                button.disabled = True
+                if button.label[0] in answer:
+                    return await interaction.response.send_message(f"Congrats {button.label} was the right answer!!!",ephemeral=True)
+                await interaction.response.edit_message(view=self)
+        await ctx.send(i, view=view())
+    
+
 
 @bot.hybrid_command(name="dm")
 async def test3(ctx):
     await ctx.author.send("hello")
-
+"""
 @bot.hybrid_command(name="test2")
 async def test2(ctx):
 
@@ -107,7 +124,7 @@ async def test2(ctx):
     except Exception as E:
         print(E)
         await ctx.send("TRY AGAING")
-
+"""
 @bot.hybrid_command(name="delete")
 async def delete(ctx):
     if ctx.author == ctx.guild.owner:
