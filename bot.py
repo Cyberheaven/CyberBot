@@ -103,7 +103,7 @@ async def comptia(ctx):
         view.add_item(DefaultButton(label=i[0], custom_id=i, answer=answer))
     
     string = "\n".join(choices)
-    string = "Explanation:\n" + question + "\n" + string
+    string = + question + "\n" + string
     await ctx.send(string,view=view)
 
 
