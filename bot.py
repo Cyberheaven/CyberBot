@@ -8,6 +8,7 @@ from random import randint
 from discord import app_commands
 from discord.components import *
 from test1 import comptiaquiz
+from discord.components import *
 
 
 config = dotenv_values(".env")
@@ -17,11 +18,14 @@ bot = commands.Bot(command_prefix="!",intents=discord.Intents.all())
 
 
 
-@client.event
+
+@bot.event
 async def on_ready():
-    print(f"Logged in as {client.user}")
-    bot.sync()
-    print(client.guilds)
+    print(f"Logged in as {bot.user}")
+    print(bot.guilds)
+    
+
+
 """
 @client.event
 async def on_message(message):
@@ -67,20 +71,56 @@ async def test(ctx):
         await ctx.send(i,view=myview())
 
 
-@bot.hybrid_command(name="comptia", description="get a comptia exam quiz question to test your knowledge")
+@bot.hybrid_command(name="update")
+async def update(ctx):
+    await bot.tree.sync()
+    ctx.send("Updated command tree")
+    return
+
+class DefaultButton(discord.ui.Button):
+    def __init__(self, custom_id,answer, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.custom_id = custom_id
+        self.answer = answer
+
+    async def callback(self, interaction):
+        print(self.label)
+        if self.label[0] in self.answer:
+            print("correct")
+            await interaction.response.send_message(f"Congrats {self.label} was the right answer!", ephemeral=True)
+
+
+class DefaultView(discord.ui.View):
+    def __init__(self):
+        super().__init__()
+
+
+@bot.hybrid_command(name="comptia", description="get a comptia exam question to test your knowledge with")
 async def comptia(ctx):
     question, choices, answer = comptiaquiz()
-    await ctx.send(question)
+    view = DefaultView()
     for i in choices:
-        class view(discord.ui.View):
+        view.add_item(DefaultButton(label=i[0], custom_id=i, answer=answer))
+    await ctx.send(question)
+    string = "\n".join(choices)
+    await ctx.send(string)
+    await ctx.send(view=view)
+
+
+
+    """
+    class view(discord.ui.View,):
+        for i in choices:
+            print(i)
             @discord.ui.button(label=i)
             async def callback(self,interaction,button):
                 button.disabled = True
                 if button.label[0] in answer:
                     return await interaction.response.send_message(f"Congrats {button.label} was the right answer!!!",ephemeral=True)
                 await interaction.response.edit_message(view=self)
-        await ctx.send(i, view=view())
-    
+    await ctx.send( view=view())
+    return
+ """   
 
 
 @bot.hybrid_command(name="dm")
