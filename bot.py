@@ -101,10 +101,10 @@ async def comptia(ctx):
     view = DefaultView()
     for i in choices:
         view.add_item(DefaultButton(label=i[0], custom_id=i, answer=answer))
-    await ctx.send(question)
+    
     string = "\n".join(choices)
-    await ctx.send(string)
-    await ctx.send(view=view)
+    string = "Explanation:\n" + question + "\n" + string
+    await ctx.send(string,view=view)
 
 
 
