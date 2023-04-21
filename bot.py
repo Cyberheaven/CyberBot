@@ -4,6 +4,7 @@ from dotenv import dotenv_values
 import functions.encryption as crypt
 import re
 import json
+import db
 from random import randint
 from discord import app_commands
 from discord.components import *
@@ -53,41 +54,64 @@ async def ceaser(ctx):
 
 @bot.hybrid_command(name="test")
 async def test(ctx):
-    f = open("questions.json")
-    data = json.load(f)
-    data = dict(data)
-    rand = randint(0,len(data["questions"]) - 1)
-    quest = data["questions"][rand]
-    correct =quest["correct_choice"]
-    await ctx.send(quest["question"])
-    for x, i in quest["choices"].items():
-        class myview(discord.ui.View):
-            @discord.ui.button(label=x)
-            async def callback(self,interaction,button):
-                button.disabled = True
-                if button.label == correct:
-                    return await interaction.response.send_message(f"Congrats {button.label} was the right answer!!!",ephemeral=True)
-                await interaction.response.edit_message(view=self)
-        await ctx.send(i,view=myview())
+    print(ctx.author)
+    print(ctx.author.id)
+    print(ctx.author.roles)
+    
 
+
+@bot.hybrid_command(name="leaderboard")
+async def leaderboard(ctx):
+    a = db.findall()
+    string = []
+    for i in a:
+        string.append(f"Name: {i.username} Points: {i.points}\n")
+    await ctx.send("".join(string))
 
 @bot.hybrid_command(name="update")
 async def update(ctx):
-    await bot.tree.sync()
-    ctx.send("Updated command tree")
-    return
+    print(ctx.author.name)
+    if "Ch0ic3" in str(ctx.author.name):
+        await bot.tree.sync()
+        await ctx.send("Updated command tree")
+        return
+    else:
+        await ctx.send("Something went wrong")
 
 class DefaultButton(discord.ui.Button):
-    def __init__(self, custom_id,answer, *args, **kwargs):
+    def __init__(self, custom_id,answer,choices, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.custom_id = custom_id
         self.answer = answer
+        self.choices = choices
 
     async def callback(self, interaction):
         print(self.label)
-        if self.label[0] in self.answer:
-            print("correct")
-            await interaction.response.send_message(f"Congrats {self.label} was the right answer!", ephemeral=True)
+        user =  db.Leaderboard(
+                        userid = interaction.user.id,
+                        guilds = interaction.guild.name,
+                        plays = 1,
+                        wins = 0,
+                        points = 0,
+                        username = interaction.user.name,
+                        losses=0
+            )
+        try:
+            if db.exits(interaction.user.id) == False:
+                db.add(user)
+        except:
+            db.add(user)
+        won = False
+        view = DefaultView()
+        for i in self.choices:
+            if self.label == self.answer[0]:
+                won = True
+                db.play(interaction.user.id,True)
+            view.add_item(DefaultButton(label=i[0], disabled=True, custom_id=i, answer=self.answer,choices=self.choices))
+        if won == False:
+            db.play(interaction.user.id,False)
+        await interaction.response.edit_message(view=view)
+        
 
 
 class DefaultView(discord.ui.View):
@@ -100,10 +124,9 @@ async def comptia(ctx):
     question, choices, answer = comptiaquiz()
     view = DefaultView()
     for i in choices:
-        view.add_item(DefaultButton(label=i[0], custom_id=i, answer=answer))
-    
+        view.add_item(DefaultButton(label=i[0], custom_id=i, answer=answer,choices=choices))
     string = "\n".join(choices)
-    string = + question + "\n" + string
+    string = question + "\n" + "\n"  + string  
     await ctx.send(string,view=view)
 
 
