@@ -2,6 +2,8 @@ import discord
 from discord.ext import commands
 from dotenv import dotenv_values
 import test as qs
+import cyberbot_commands
+import cyberbot
 
 
 
@@ -13,6 +15,10 @@ client = commands.Bot(command_prefix="!",intents=discord.Intents.all())
 async def on_ready():
     print(f"Logged in as {client.user}")
     print(client.guilds)
+    await client.add_cog(cyberbot_commands.CyberBotCommands(client))
+    print("CyberBot commands loaded successfully!")
+    await client.add_cog(cyberbot.CyberBotSystem(client))
+    print("CyberBot system loaded successfully!")
 """
 @client.event
 async def on_message(message):
